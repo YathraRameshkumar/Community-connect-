@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="sidebar-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-title">Menu</div>
+        <div class="sidebar-item active"><i class="fa-solid fa-user"></i> My Posts</div>
+        <div class="sidebar-item" onclick="location.href='index.html'"><i class="fa-solid fa-plus"></i> Create New Post</div>
+        <div class="sidebar-item" onclick="scrollToMoodTracker()"><i class="fa-solid fa-face-smile"></i> Mood Tracker</div>
+        <div class="sidebar-item"><i class="fa-solid fa-award"></i> Achievements</div>
+        <div class="sidebar-item" onclick="location.href='resources.html'"><i class="fa-solid fa-book"></i> Resources</div>
+      </aside>
+
+      <div class="dashboard-pane">
+        <h2 style="font-family: var(--font-heading); font-size: 26px; margin-bottom: 6px;">My Dashboard</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Manage your anonymous posts, track daily moods, and view community achievements.</p>
+
+        <h3 style="font-size: 16px; margin-bottom: 14px; color: var(--text-main);">My Achievements</h3>
+        <div class="achievements-grid" id="achievementsGrid">
+          <div class="badge-card unlocked">
+            <div class="badge-icon">✍️</div>
+            <div class="badge-title">First Post</div>
+            <div class="badge-desc">Shared your story</div>
+          </div>
+          <div class="badge-card unlocked">
+            <div class="badge-icon">💬</div>
+            <div class="badge-title">First Reply</div>
+            <div class="badge-desc">Helped a peer</div>
+          </div>
+          <div class="badge-card unlocked">
+            <div class="badge-icon">📅</div>
+            <div class="badge-title">7-Day Check-in</div>
+            <div class="badge-desc">Logged mood 7 days</div>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon">🏆</div>
+            <div class="badge-title">Wellness Champion</div>
+            <div class="badge-desc">Read 10 resources</div>
+          </div>
+        </div>
+
+        <!-- Mood Tracker Widget -->
+        <div style="background: var(--bg-surface); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 28px;" id="moodTrackerSection">
+          <h3 style="font-size: 16px; margin-bottom: 12px;">Daily Mood Check-in</h3>
+          <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 16px;">How are you feeling today?</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+            <button class="pill" onclick="logMood('Great 😄')">😄 Great</button>
+            <button class="pill" onclick="logMood('Good 🙂')">🙂 Good</button>
+            <button class="pill" onclick="logMood('Okay 😐')">😐 Okay</button>
+            <button class="pill" onclick="logMood('Down 😔')">😔 Down</button>
+            <button class="pill" onclick="logMood('Struggling 💔')">💔 Struggling</button>
+          </div>
+          <div id="moodLogDisplay" style="font-size: 13px; color: var(--accent-light);"></div>
+        </div>
+
+        <h3 style="font-size: 16px; margin-bottom: 14px;">My Active Posts</h3>
+        <div id="userPostsList" class="post-list">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. User Dashboard.</p>
+  </footer>
+
+  <!-- Firebase Cloud Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => renderDashboard());
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon" style="background: linear-gradient(135deg, var(--rose-alert), #be123c);">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="brand-title">Admin <span>Panel</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home Feed</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link active btn-cta" style="background: var(--rose-alert); color: #fff;"><i class="fa-solid fa-shield-halved"></i> Admin Mode Active</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="role-badge" style="border-color: var(--rose-alert); color: var(--rose-alert); background: rgba(244,63,94,0.12);">
+        <span class="dot" style="background: var(--rose-alert);"></span>
+        <span>Administrator</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="sidebar-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-title">Admin Menu</div>
+        <div class="sidebar-item active"><i class="fa-solid fa-gauge"></i> Overview & Moderation</div>
+        <div class="sidebar-item"><i class="fa-solid fa-chart-pie"></i> Analytics & Traffic</div>
+        <div class="sidebar-item"><i class="fa-solid fa-users"></i> Manage Users (6)</div>
+        <div class="sidebar-item"><i class="fa-solid fa-user-shield"></i> Manage Volunteers (2)</div>
+        <div class="sidebar-item"><i class="fa-solid fa-folder-open"></i> Post Moderation Logs</div>
+        <div class="sidebar-item"><i class="fa-solid fa-triangle-exclamation" style="color:var(--rose-alert);"></i> Urgent Safety Alerts (0)</div>
+        <div class="sidebar-item" onclick="location.href='resources.html'"><i class="fa-solid fa-book"></i> Resource Management</div>
+      </aside>
+
+      <div class="dashboard-pane">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 6px; color: var(--rose-alert);">
+              <i class="fa-solid fa-user-gear"></i> Admin Moderation Dashboard
+            </h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Moderate community content, enforce guidelines, manage volunteers, and track platform health.</p>
+          </div>
+          <span class="post-tag" style="background: rgba(244,63,94,0.2); color: var(--rose-alert); font-size: 13px; padding: 6px 14px;">
+            <i class="fa-solid fa-lock"></i> Super Admin Privileges
+          </span>
+        </div>
+
+        <!-- Metrics Stat Cards -->
+        <div class="stats-grid" style="margin-bottom: 32px;">
+          <div class="stat-card">
+            <div class="stat-value" id="adminTotalUsers" style="color: var(--accent-light);">6</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--accent-cyan);">2</div>
+            <div class="stat-label">Total Volunteers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="adminTotalPosts" style="color: var(--text-main);">3</div>
+            <div class="stat-label">Total Posts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="adminPendingPosts" style="color: var(--amber-warn);">1</div>
+            <div class="stat-label">Pending Approval</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="adminUrgentPosts" style="color: var(--rose-alert);">0</div>
+            <div class="stat-label">Urgent Flags</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--emerald-success);">6</div>
+            <div class="stat-label">Total Resources</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <h3 style="font-size: 18px; color: var(--text-main);">Pending Posts Moderation Queue</h3>
+          <button class="btn btn-outline btn-sm" onclick="renderAdminDashboard()"><i class="fa-solid fa-arrows-rotate"></i> Refresh Queue</button>
+        </div>
+
+        <div style="overflow-x: auto; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Snippet</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminQueueTable">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect - Admin Dashboard. Confidential System Controls.</p>
+  </footer>
+
+  <!-- Firebase Cloud Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      currentRole = 'Admin';
+      renderAdminDashboard();
+    });
+  </script>
+</body>
+</html>

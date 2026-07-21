@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mental Health Assistant - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link active"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">AI Mental Health Assistant</h1>
+      <p class="page-subtitle">A supportive space for stress management tips, breathing exercises, grounding techniques, and coping strategies.</p>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="message-bubble assistant">
+          Hi! I'm here to listen. You can ask me about stress management, breathing techniques, 5-4-3-2-1 grounding, or finding support resources. How are you feeling right now?
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="prompt-btn" onclick="sendQuickPrompt('I feel overwhelmed with stress')">😥 Feeling Overwhelmed</button>
+        <button class="prompt-btn" onclick="sendQuickPrompt('Guide me through a grounding exercise')">🧠 Grounding 5-4-3-2-1</button>
+        <button class="prompt-btn" onclick="sendQuickPrompt('How can I sleep better tonight?')">🌙 Sleep Tips</button>
+        <button class="prompt-btn" onclick="sendQuickPrompt('Give me a positive quote')">✨ Positive Affirmation</button>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInputField" placeholder="Type how you're feeling or ask for a technique..." onkeypress="handleChatKeyPress(event)">
+        <button class="btn btn-primary btn-sm" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. AI Support Assistant.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

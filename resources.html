@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Resources - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link active"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Wellness Resource Library</h1>
+      <p class="page-subtitle">Explore curated articles, mental health tips, and actionable guides crafted by our support team and health experts.</p>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" class="search-input" id="resourceSearchInput" placeholder="Search guides, coping strategies, mindfulness..." oninput="renderResources()">
+    </div>
+
+    <div class="grid-cards" id="resourcesGrid">
+      <!-- Rendered via JS -->
+    </div>
+  </main>
+
+  <!-- MODAL: RESOURCE READER -->
+  <div class="modal-overlay" id="resourceModal">
+    <div class="modal-box" style="max-width: 720px;">
+      <button class="modal-close" onclick="closeResourceModal()">&times;</button>
+      <div id="resourceModalCategory" class="resource-category"></div>
+      <h2 id="resourceModalTitle" style="font-family: var(--font-heading); font-size: 26px; margin-bottom: 16px;"></h2>
+      <div id="resourceModalMeta" style="font-size: 13px; color: var(--text-dim); margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;"></div>
+      <div id="resourceModalContent" style="color: #cbd5e1; font-size: 15px; line-height: 1.7; max-height: 400px; overflow-y: auto; padding-right: 8px;"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. Empowering mental wellness.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => renderResources());
+  </script>
+</body>
+</html>

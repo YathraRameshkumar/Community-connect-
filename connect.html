@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect With Us - Community Connect</title>
+  <meta name="description" content="Reach out to the Community Connect team, peer support network, or paste your Formspree endpoint to send direct messages.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon">
+        <i class="fa-solid fa-hands-holding-child"></i>
+      </div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link active"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Connect With Us</h1>
+      <p class="page-subtitle">Have a question, feedback, or need direct support? Send us a message below or reach out to our team.</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- LEFT COLUMN: WEB3FORMS CONTACT FORM -->
+      <div class="contact-card">
+        <h2 style="font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px; color: var(--text-main);">
+          <i class="fa-regular fa-envelope" style="color: var(--accent-cyan);"></i> Send Us A Message
+        </h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
+          Fill out the form below. Messages submitted here are routed directly through Web3Forms.
+        </p>
+
+        <!-- ======================================================================================= -->
+        <!-- WEB3FORMS ENDPOINT CONFIGURATION -->
+        <!-- ======================================================================================= -->
+        <form id="connectWeb3Form" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleWeb3FormsSubmit(event)">
+          
+          <input type="hidden" name="access_key" value="27fbd631-1f09-4b25-8acf-3a3bb8a2b895">
+          <input type="hidden" name="subject" value="New Community Connect Contact Form Submission">
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+          <div class="form-group">
+            <label class="form-label" for="contactName">Your Name / Display Name</label>
+            <input type="text" id="contactName" name="name" class="form-control" placeholder="e.g. Alex Morgan or Anonymous" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactEmail">Your Email Address</label>
+            <input type="email" id="contactEmail" name="email" class="form-control" placeholder="your.email@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactDepartment">Inquiry Category</label>
+            <select id="contactDepartment" name="department" class="form-control">
+              <option value="General Inquiry">General Inquiry / Question</option>
+              <option value="Peer Volunteer Program">Volunteer & Peer Support Program</option>
+              <option value="Feedback & Suggestions">Platform Feedback & Ideas</option>
+              <option value="Resource Request">Resource & Content Request</option>
+              <option value="Partnership & Outreach">Partnership & Media</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Your Message</label>
+            <textarea id="contactMessage" name="message" class="form-control" style="min-height: 140px;" placeholder="Tell us how we can help or share your thoughts..." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitWeb3Forms" style="background: linear-gradient(135deg, var(--primary-teal), var(--accent-cyan)); padding: 12px 28px;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <span style="font-size: 12px; color: var(--text-dim);">
+              <i class="fa-solid fa-shield-halved"></i> Protected & Confidential
+            </span>
+          </div>
+
+          <div id="web3FormsStatusMessage" class="status-alert"></div>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: CONTACT INFORMATION & FAQ -->
+      <div>
+        <!-- Info Card 1 -->
+        <div class="contact-info-card">
+          <div class="contact-icon-box">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h4 style="font-size: 16px; margin-bottom: 4px; color: var(--text-main);">Community Support Team</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">Our team is here to answer general questions, handle feedback, and coordinate resources.</p>
+            <div style="font-size: 13px; color: var(--accent-light); font-weight: 600;">
+              <i class="fa-regular fa-clock"></i> Average Response: Under 2 Hours
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Card 2 -->
+        <div class="contact-info-card">
+          <div class="contact-icon-box" style="background: rgba(16, 185, 129, 0.12); color: var(--emerald-success);">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <div>
+            <h4 style="font-size: 16px; margin-bottom: 4px; color: var(--text-main);">Volunteer & Peer Network</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">Interested in becoming a verified volunteer counselor or peer listener?</p>
+            <a href="volunteer.html" style="font-size: 13px; color: var(--emerald-success); font-weight: 600; text-decoration: none;">
+              <i class="fa-solid fa-arrow-right"></i> Explore Volunteer Mode
+            </a>
+          </div>
+        </div>
+
+        <!-- Info Card 3: Emergency Reminder -->
+        <div class="contact-info-card" style="border-color: rgba(244, 63, 94, 0.3); background: rgba(244, 63, 94, 0.05);">
+          <div class="contact-icon-box" style="background: rgba(244, 63, 94, 0.15); color: var(--rose-alert);">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <h4 style="font-size: 16px; margin-bottom: 4px; color: var(--rose-alert);">In Urgent Need of Immediate Help?</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">If you or someone you know is in severe distress or danger, please do not wait for a form response.</p>
+            <a href="emergency.html" class="btn btn-outline btn-sm" style="border-color: var(--rose-alert); color: var(--rose-alert); padding: 4px 12px; font-size: 12px;">
+              <i class="fa-solid fa-phone"></i> Visit 24/7 Crisis Hub
+            </a>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div style="margin-top: 28px;">
+          <h3 style="font-family: var(--font-heading); font-size: 20px; margin-bottom: 16px; color: var(--text-main);">
+            <i class="fa-regular fa-circle-question" style="color: var(--accent-cyan);"></i> Frequently Asked Questions
+          </h3>
+
+          <div class="faq-item active">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>How fast will I receive a response?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              Our support team and community volunteers review incoming messages continuously. Most inquiries receive a response within 2 hours.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>Is my message private and confidential?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              Yes, all communications sent via this portal are encrypted in transit and delivered directly to our designated support team.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>Can I message anonymously?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              Absolutely. You can use an alias or pseudonymous name in the name field if you prefer to keep your real identity private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. Connecting communities with care and support. ❤️</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

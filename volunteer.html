@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Portal - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon" style="background: linear-gradient(135deg, var(--accent-cyan), var(--primary-teal));">
+        <i class="fa-solid fa-user-nurse"></i>
+      </div>
+      <div class="brand-title">Volunteer <span>Portal</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home Feed</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link active btn-cta" style="background: var(--accent-cyan); color: #fff;"><i class="fa-solid fa-user-check"></i> Volunteer Mode Active</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Switch to Admin</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="role-badge" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">
+        <span class="dot" style="background: var(--accent-cyan);"></span>
+        <span>Verified Volunteer</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="sidebar-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-title">Volunteer Menu</div>
+        <div class="sidebar-item active"><i class="fa-solid fa-list-check"></i> Support Board Queue</div>
+        <div class="sidebar-item"><i class="fa-solid fa-envelope"></i> Peer Messages (3)</div>
+        <div class="sidebar-item"><i class="fa-solid fa-calendar-check"></i> Appointments</div>
+        <div class="sidebar-item"><i class="fa-solid fa-star"></i> My Ratings (4.9 ★)</div>
+        <div class="sidebar-item" onclick="location.href='resources.html'"><i class="fa-solid fa-book"></i> Resource Guides</div>
+        <div class="sidebar-item" onclick="location.href='emergency.html'"><i class="fa-solid fa-phone"></i> Emergency Helplines</div>
+      </aside>
+
+      <div class="dashboard-pane">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 6px; color: var(--accent-cyan);">
+              <i class="fa-solid fa-hands-holding-child"></i> Volunteer Support Portal
+            </h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Browse community struggles awaiting empathetic peer guidance.</p>
+          </div>
+          <span class="post-tag" style="background: rgba(6,182,212,0.2); color: var(--accent-cyan); font-size: 13px; padding: 6px 14px;">
+            <i class="fa-solid fa-shield-cat"></i> Volunteer Session Live
+          </span>
+        </div>
+
+        <!-- Volunteer Achievements -->
+        <div class="stats-grid" style="margin-bottom: 24px;">
+          <div class="stat-card">
+            <div class="stat-value" id="volStatsAnswered" style="color: var(--accent-cyan);">14</div>
+            <div class="stat-label">Posts Answered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--amber-warn);">4.9 ★</div>
+            <div class="stat-label">Volunteer Rating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="volStatsPending" style="color: var(--accent-light);">2</div>
+            <div class="stat-label">Awaiting Support</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--emerald-success);">98%</div>
+            <div class="stat-label">Empathy Score</div>
+          </div>
+        </div>
+
+        <!-- Volunteer Achievements Badges -->
+        <h3 style="font-size: 16px; margin-bottom: 14px;">Volunteer Achievements & Badges</h3>
+        <div class="achievements-grid" style="margin-bottom: 28px;">
+          <div class="badge-card unlocked">
+            <div class="badge-icon">🤝</div>
+            <div class="badge-title">First Peer Reply</div>
+            <div class="badge-desc">Helped first member</div>
+          </div>
+          <div class="badge-card unlocked">
+            <div class="badge-icon">🌟</div>
+            <div class="badge-title">Top Listener</div>
+            <div class="badge-desc">10+ supportive replies</div>
+          </div>
+          <div class="badge-card unlocked">
+            <div class="badge-icon">🛡️</div>
+            <div class="badge-title">Guardian</div>
+            <div class="badge-desc">Resolved urgent flag</div>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon">👑</div>
+            <div class="badge-title">Master Volunteer</div>
+            <div class="badge-desc">50+ community replies</div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 18px; margin-bottom: 16px;">Community Posts Awaiting Peer Volunteer Response</h3>
+        <div id="volunteerQueueList" class="post-list">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: REPLY TO POST -->
+  <div class="modal-overlay" id="replyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeReplyModal()">&times;</button>
+      <h3 style="font-family: var(--font-heading); font-size: 22px; margin-bottom: 12px; color: var(--accent-cyan);">Send Volunteer Support Reply</h3>
+      <div id="replyModalPostSummary" style="padding: 12px; background: var(--bg-surface); border-radius: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px;"></div>
+      <div class="form-group">
+        <label class="form-label">Your Empathetic Response (Sent with Verified Volunteer Badge)</label>
+        <textarea class="form-control" id="replyTextContent" placeholder="Offer non-judgmental support, coping advice, or comforting words..."></textarea>
+      </div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button class="btn btn-outline" onclick="closeReplyModal()">Cancel</button>
+        <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-cyan), var(--primary-teal));" onclick="submitVolunteerReply()"><i class="fa-solid fa-paper-plane"></i> Post Volunteer Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect - Volunteer Portal. Safe & Compassionate Support.</p>
+  </footer>
+
+  <!-- Firebase Cloud Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      currentRole = 'Volunteer';
+      renderVolunteerPortal();
+    });
+  </script>
+</body>
+</html>

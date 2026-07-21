@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Help & Helplines - Community Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link active"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="alert-banner">
+      <div class="alert-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="alert-text">
+        <h4>Immediate Crisis Support</h4>
+        <p>If you or someone you know is in immediate danger, please reach out to professional emergency services right away. You are not alone.</p>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <h1 class="page-title">24/7 Helpline & Crisis Hub</h1>
+      <p class="page-subtitle">Free, confidential support line connections available around the clock.</p>
+    </div>
+
+    <div class="hotline-grid">
+      <div class="hotline-card">
+        <i class="fa-solid fa-phone-volume" style="font-size: 32px; color: var(--accent-light);"></i>
+        <h3 style="margin-top: 12px;">National Suicide Prevention</h3>
+        <div class="hotline-number">988</div>
+        <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 16px;">24/7 Call & Text Support Line</p>
+        <button class="btn btn-outline btn-sm" onclick="copyHotline('988')"><i class="fa-regular fa-copy"></i> Copy Number</button>
+      </div>
+
+      <div class="hotline-card">
+        <i class="fa-solid fa-comments" style="font-size: 32px; color: var(--accent-cyan);"></i>
+        <h3 style="margin-top: 12px;">Crisis Text Line</h3>
+        <div class="hotline-number">741741</div>
+        <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 16px;">Text 'HOME' to connect immediately</p>
+        <button class="btn btn-outline btn-sm" onclick="copyHotline('741741')"><i class="fa-regular fa-copy"></i> Copy Text Code</button>
+      </div>
+
+      <div class="hotline-card">
+        <i class="fa-solid fa-user-shield" style="font-size: 32px; color: var(--accent-blue);"></i>
+        <h3 style="margin-top: 12px;">Veterans Crisis Line</h3>
+        <div class="hotline-number">988 (Press 1)</div>
+        <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 16px;">Dedicated support for service members</p>
+        <button class="btn btn-outline btn-sm" onclick="copyHotline('988-1')"><i class="fa-regular fa-copy"></i> Copy Details</button>
+      </div>
+    </div>
+
+    <!-- Breathing Guide Tool -->
+    <div class="breathing-widget">
+      <h2 style="font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px;">Interactive 4-7-8 Breathing Guide</h2>
+      <p style="color: var(--text-muted); font-size: 14px;">Follow the circle rhythm to calm your nervous system instantly.</p>
+      
+      <div class="breathing-circle-wrap">
+        <div class="breathing-circle" id="breathingCircle"></div>
+        <div class="breathing-text" id="breathingStateText">Ready</div>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-primary" id="btnToggleBreathing" onclick="toggleBreathingExercise()">
+          <i class="fa-solid fa-play"></i> Start Exercise
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. Crisis Help Hub.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

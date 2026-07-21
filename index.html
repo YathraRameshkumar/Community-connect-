@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Connect - Anonymous Mental Health & Support</title>
+  <meta name="description" content="A supportive space for stress management, mental wellness resources, anonymous peer support, and crisis aid.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon">
+        <i class="fa-solid fa-hands-holding-child"></i>
+      </div>
+      <div class="brand-title">Community <span>Connect</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="resources.html" class="nav-link"><i class="fa-solid fa-book-open-reader"></i> Resources</a></li>
+        <li><a href="emergency.html" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> Emergency Help</a></li>
+        <li><a href="ai-assistant.html" class="nav-link"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+        <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="connect.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Connect Us</a></li>
+        <li><a href="volunteer.html" class="nav-link btn-cta" style="background: rgba(6,182,212,0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-user-nurse"></i> Volunteer Mode</a></li>
+        <li><a href="admin.html" class="nav-link btn-cta" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose-alert); color: var(--rose-alert);"><i class="fa-solid fa-shield-halved"></i> Admin Mode</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm" onclick="openNewPostModal()">
+        <i class="fa-solid fa-pen-to-square"></i> Share Story
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-content">
+    <div class="hero-banner">
+      <h1 class="hero-title">Find Support, Anonymously.</h1>
+      <p class="hero-desc">Share your mental health struggles without fear. Connect with compassionate peer volunteers and empathetic community members who care.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openNewPostModal()">
+          <i class="fa-solid fa-paper-plane"></i> Share Your Story
+        </button>
+        <a href="ai-assistant.html" class="btn btn-outline">
+          <i class="fa-solid fa-comment-dots"></i> Talk to AI Assistant
+        </a>
+      </div>
+    </div>
+
+    <div class="feed-header">
+      <h2 style="font-family: var(--font-heading); font-size: 24px;">Community Support Feed</h2>
+      <div class="filter-pills" id="feedFilterPills">
+        <div class="pill active" onclick="filterFeed('all', this)">All Topics</div>
+        <div class="pill" onclick="filterFeed('Stress', this)">Stress</div>
+        <div class="pill" onclick="filterFeed('Anxiety', this)">Anxiety</div>
+        <div class="pill" onclick="filterFeed('College Life', this)">College Life</div>
+        <div class="pill" onclick="filterFeed('General', this)">General</div>
+      </div>
+    </div>
+
+    <div class="post-list" id="postsContainer">
+      <!-- Dynamically rendered via JS -->
+    </div>
+  </main>
+
+  <!-- MODAL: CREATE NEW POST -->
+  <div class="modal-overlay" id="newPostModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeNewPostModal()">&times;</button>
+      <h3 style="font-family: var(--font-heading); font-size: 22px; margin-bottom: 16px;">Share Your Struggle Anonymously</h3>
+      <div class="form-group">
+        <label class="form-label">Category Tag</label>
+        <select class="form-control" id="newPostCategory">
+          <option value="Stress">Stress Management</option>
+          <option value="Anxiety">Anxiety & Fear</option>
+          <option value="College Life">College & Academic</option>
+          <option value="General">General Reflection</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Story / Message</label>
+        <textarea class="form-control" id="newPostContent" placeholder="Describe what you're going through. Your identity remains completely private..."></textarea>
+      </div>
+      <!-- Web3Forms Status Banner -->
+      <div id="newPostStatusMessage" class="status-alert" style="display:none; margin-bottom: 12px;"></div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button class="btn btn-outline" onclick="closeNewPostModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitNewPost()"><i class="fa-solid fa-paper-plane"></i> Publish Anonymously</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REPLY TO POST -->
+  <div class="modal-overlay" id="replyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeReplyModal()">&times;</button>
+      <h3 style="font-family: var(--font-heading); font-size: 22px; margin-bottom: 12px;">Send Supportive Reply</h3>
+      <div id="replyModalPostSummary" style="padding: 12px; background: var(--bg-surface); border-radius: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px;"></div>
+      <div class="form-group">
+        <label class="form-label">Your Encouraging Message</label>
+        <textarea class="form-control" id="replyTextContent" placeholder="Offer comfort, advice, or kind words..."></textarea>
+      </div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button class="btn btn-outline" onclick="closeReplyModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitReply()"><i class="fa-solid fa-reply"></i> Post Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>© 2026 Community Connect. Designed with care for safe, supportive communities. ❤️</p>
+  </footer>
+
+  <!-- Firebase Cloud Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => renderPosts());
+  </script>
+</body>
+</html>
